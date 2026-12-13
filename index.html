@@ -1,1 +1,457 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Historia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6f2;
+      --bg-alt: #f2ebe3;
+      --ink: #2b213a;
+      --ink-soft: #635775;
+      --accent: #8b68d1;
+      --accent-deep: #5e3ea1;
+      --card: rgba(255, 255, 255, 0.72);
+      --border: rgba(255, 255, 255, 0.85);
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 20% 10%, #fffaf5 0%, var(--bg) 55%, var(--bg-alt) 100%);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Textura sutil de papel editorial */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Escenas de scroll */
+    .scene {
+      position: relative;
+      min-height: 115vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+      perspective: 1200px;
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      max-width: 460px;
+      width: 100%;
+      background: var(--card);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 24px 60px rgba(43, 33, 58, 0.08), inset 0 1px 0 rgba(255,255,255,0.9);
+      text-align: center;
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      background: rgba(139, 104, 209, 0.12);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1, h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 5vw, 2.9rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+
+    p {
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+    }
+
+    /* Objetos flotantes con sombras realistas */
+    .float-obj {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform;
+      filter: drop-shadow(0 28px 32px rgba(34, 22, 52, 0.24));
+      z-index: 5;
+    }
+
+    .float-obj.bg-depth {
+      z-index: 2;
+      filter: blur(1.5px) drop-shadow(0 18px 22px rgba(34, 22, 52, 0.16));
+      opacity: 0.88;
+    }
+
+    /* Posiciones iniciales */
+    .obj-boba-1 { top: 12%; left: 6%; width: 170px; }
+    .obj-boba-2 { bottom: 10%; right: 7%; width: 155px; }
+    .obj-cue { top: 18%; right: -4%; width: 420px; transform-origin: right center; }
+    .obj-ball-8 { bottom: 16%; left: 10%; width: 115px; }
+    .obj-ball-white { top: 14%; left: 16%; width: 95px; }
+
+    /* Botón final */
+    .cta-btn {
+      margin-top: 1.6rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #9874de, var(--accent-deep));
+      color: #fff;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(94, 62, 161, 0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .cta-btn:hover { transform: translateY(-2px) scale(1.02); }
+
+    /* Reproductor flotante sin Spotify */
+    .music-pill {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      padding: 8px 16px 8px 10px;
+      border-radius: 999px;
+      box-shadow: 0 16px 38px rgba(43, 33, 58, 0.18);
+      max-width: calc(100vw - 40px);
+    }
+
+    .music-pill button {
+      width: 38px; height: 38px;
+      border-radius: 50%; border: 0; cursor: pointer;
+      background: linear-gradient(135deg, #9874de, var(--accent-deep));
+      color: #fff; font-size: 0.95rem;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+
+    .music-pill .track-meta {
+      display: flex; flex-direction: column;
+      line-height: 1.25; overflow: hidden;
+    }
+    .music-pill .track-title {
+      font-weight: 800; font-size: 0.85rem; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .music-pill .track-sub {
+      font-size: 0.72rem; color: var(--ink-soft);
+    }
+    .music-pill .next-btn {
+      background: transparent; color: var(--ink-soft);
+      width: 28px; height: 28px; font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .obj-boba-1 { width: 125px; left: -10px; top: 8%; }
+      .obj-boba-2 { width: 115px; right: -5px; bottom: 8%; }
+      .obj-cue { width: 290px; right: -30px; top: 12%; }
+      .obj-ball-8 { width: 88px; left: 6%; bottom: 12%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ESCENA 1: BUBBLE TEA REALISTA -->
+  <section class="scene" data-track="0">
+    <!-- Bubble Tea Matcha (SVG con degradados 3D, condensación y tapioca) -->
+    <div class="float-obj obj-boba-1" data-speed="-0.14" data-rot="-12">
+      <svg viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="strawGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#3c2a4d"/>
+            <stop offset="40%" stop-color="#6b4e87"/>
+            <stop offset="100%" stop-color="#261933"/>
+          </linearGradient>
+          <linearGradient id="matchaGrad" x1="0" y1="0" x2="1" y2="0.2">
+            <stop offset="0%" stop-color="#98b878"/>
+            <stop offset="35%" stop-color="#b8d498"/>
+            <stop offset="75%" stop-color="#7c9c5e"/>
+            <stop offset="100%" stop-color="#5d7843"/>
+          </linearGradient>
+          <linearGradient id="milkSwirl" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fffdf9" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#f3ead8" stop-opacity="0.1"/>
+          </linearGradient>
+          <linearGradient id="cupGlass" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+            <stop offset="22%" stop-color="#ffffff" stop-opacity="0.15"/>
+            <stop offset="80%" stop-color="#ffffff" stop-opacity="0.05"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.45"/>
+          </linearGradient>
+          <radialGradient id="bobaPearl" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#6b4c3b"/>
+            <stop offset="45%" stop-color="#2a1a12"/>
+            <stop offset="100%" stop-color="#0f0805"/>
+          </radialGradient>
+        </defs>
+        <!-- Pajita ancha -->
+        <path d="M118 15 L136 18 L112 245 L94 242 Z" fill="url(#strawGrad)"/>
+        <!-- Cuerpo del vaso -->
+        <path d="M44 92 L156 92 L141 258 C140 268 132 274 122 274 L78 274 C68 274 60 268 59 258 Z" fill="url(#matchaGrad)"/>
+        <!-- Remolino de leche -->
+        <path d="M47 115 Q95 145 153 118 L149 165 Q95 135 51 168 Z" fill="url(#milkSwirl)"/>
+        <!-- Perlas de tapioca en el fondo -->
+        <circle cx="74" cy="256" r="10" fill="url(#bobaPearl)"/>
+        <circle cx="94" cy="260" r="10.5" fill="url(#bobaPearl)"/>
+        <circle cx="115" cy="258" r="10" fill="url(#bobaPearl)"/>
+        <circle cx="129" cy="249" r="9.5" fill="url(#bobaPearl)"/>
+        <circle cx="83" cy="242" r="9.5" fill="url(#bobaPearl)"/>
+        <circle cx="105" cy="244" r="10" fill="url(#bobaPearl)"/>
+        <circle cx="69" cy="238" r="8.5" fill="url(#bobaPearl)"/>
+        <!-- Tapa cúpula transparente -->
+        <path d="M40 92 C40 52 160 52 160 92 Z" fill="url(#cupGlass)" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+        <rect x="36" y="88" width="128" height="8" rx="4" fill="#ffffff" fill-opacity="0.85"/>
+        <!-- Brillo especular del vaso -->
+        <path d="M44 92 L156 92 L141 258 C140 268 132 274 122 274 L78 274 C68 274 60 268 59 258 Z" fill="url(#cupGlass)"/>
+        <path d="M56 104 L67 254" stroke="rgba(255,255,255,0.65)" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Bubble Tea Taro en segundo plano -->
+    <div class="float-obj bg-depth obj-boba-2" data-speed="0.1" data-rot="14">
+      <svg viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="taroGrad" x1="0" y1="0" x2="1" y2="0.2">
+            <stop offset="0%" stop-color="#c9b1e8"/>
+            <stop offset="40%" stop-color="#decbf5"/>
+            <stop offset="85%" stop-color="#a688cf"/>
+            <stop offset="100%" stop-color="#8667b0"/>
+          </linearGradient>
+        </defs>
+        <path d="M84 15 L102 18 L116 245 L98 245 Z" fill="#463359"/>
+        <path d="M44 92 L156 92 L141 258 C140 268 132 274 122 274 L78 274 C68 274 60 268 59 258 Z" fill="url(#taroGrad)"/>
+        <circle cx="76" cy="257" r="10" fill="url(#bobaPearl)"/>
+        <circle cx="98" cy="259" r="10" fill="url(#bobaPearl)"/>
+        <circle cx="120" cy="256" r="10" fill="url(#bobaPearl)"/>
+        <circle cx="88" cy="242" r="9.5" fill="url(#bobaPearl)"/>
+        <circle cx="111" cy="243" r="9.5" fill="url(#bobaPearl)"/>
+        <path d="M40 92 C40 52 160 52 160 92 Z" fill="url(#cupGlass)" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+        <rect x="36" y="88" width="128" height="8" rx="4" fill="#ffffff" fill-opacity="0.85"/>
+        <path d="M56 104 L67 254" stroke="rgba(255,255,255,0.65)" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="card">
+      <span class="chapter-tag">Capítulo 01 · El comienzo</span>
+      <h1>Entre tapioca y risas</h1>
+      <p>Todo empezó con una excusa sencilla, dos bubble teas en la mesa y la sensación de que el tiempo pasaba distinto cuando estábamos juntos.</p>
+    </div>
+  </section>
+
+  <!-- ESCENA 2: BILLAR REALISTA -->
+  <section class="scene" data-track="1">
+    <!-- Taco de billar con veta de madera, virola y suela -->
+    <div class="float-obj obj-cue" data-speed="-0.18" data-rot="-6">
+      <svg viewBox="0 0 600 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="woodShaft" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f3d5a5"/>
+            <stop offset="35%" stop-color="#d8a464"/>
+            <stop offset="80%" stop-color="#9e6630"/>
+            <stop offset="100%" stop-color="#6e4119"/>
+          </linearGradient>
+          <linearGradient id="woodButt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5c2c24"/>
+            <stop offset="40%" stop-color="#3a1612"/>
+            <stop offset="100%" stop-color="#1c0907"/>
+          </linearGradient>
+        </defs>
+        <!-- Suela azul de tiza -->
+        <path d="M12 35 C8 35 6 37 6 40 C6 43 8 45 12 45 L18 45 L18 35 Z" fill="#2d6ea8"/>
+        <!-- Virola blanca marfil -->
+        <rect x="18" y="34.5" width="18" height="11" fill="#f7f5f0"/>
+        <!-- Flecha de arce -->
+        <polygon points="36,34.5 340,30 340,50 36,45.5" fill="url(#woodShaft)"/>
+        <!-- Anillo decorativo dorado -->
+        <rect x="340" y="29.5" width="8" height="21" fill="#d4af37"/>
+        <!-- Mazas / Empuñadura oscura -->
+        <polygon points="348,29.5 585,25 585,55 348,50.5" fill="url(#woodButt)"/>
+        <!-- Tope de goma -->
+        <rect x="585" y="25" width="10" height="30" rx="4" fill="#18181c"/>
+        <!-- Brillo longitudinal realista -->
+        <line x1="20" y1="36.5" x2="580" y2="29" stroke="rgba(255,255,255,0.48)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Bola 8 con reflejo esférico 3D -->
+    <div class="float-obj obj-ball-8" data-speed="0.15" data-rot="18">
+      <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="blackBall" cx="32%" cy="28%" r="70%">
+            <stop offset="0%" stop-color="#5a5a66"/>
+            <stop offset="28%" stop-color="#222229"/>
+            <stop offset="78%" stop-color="#0d0d12"/>
+            <stop offset="100%" stop-color="#050508"/>
+          </radialGradient>
+        </defs>
+        <circle cx="70" cy="70" r="64" fill="url(#blackBall)"/>
+        <!-- Círculo blanco del 8 -->
+        <circle cx="78" cy="64" r="24" fill="#f7f6f2" transform="rotate(-12 78 64)"/>
+        <text x="78" y="73" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="26" fill="#141418" transform="rotate(-12 78 64)">8</text>
+        <!-- Brillo de estudio -->
+        <ellipse cx="46" cy="38" rx="18" ry="10" transform="rotate(-32 46 38)" fill="rgba(255,255,255,0.35)"/>
+      </svg>
+    </div>
+
+    <!-- Bola blanca en segundo plano -->
+    <div class="float-obj bg-depth obj-ball-white" data-speed="-0.09" data-rot="-10">
+      <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="whiteBall" cx="32%" cy="28%" r="70%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="55%" stop-color="#f2ede4"/>
+            <stop offset="88%" stop-color="#cfc6b8"/>
+            <stop offset="100%" stop-color="#a89e8e"/>
+          </radialGradient>
+        </defs>
+        <circle cx="70" cy="70" r="64" fill="url(#whiteBall)"/>
+        <ellipse cx="45" cy="38" rx="16" ry="9" transform="rotate(-32 45 38)" fill="#ffffff"/>
+      </svg>
+    </div>
+
+    <div class="card">
+      <span class="chapter-tag">Capítulo 02 · El reto</span>
+      <h2>La partida que nunca acabó</h2>
+      <p>Entre carambolas imposibles y apuestas que siempre ganabas tú, entendí que mi plan favorito era cualquier sitio donde estuvieras.</p>
+    </div>
+  </section>
+
+  <!-- ESCENA 3: FINAL -->
+  <section class="scene" data-track="2">
+    <div class="card">
+      <span class="chapter-tag">Capítulo Final</span>
+      <h2>¿Seguimos escribiendo esta historia?</h2>
+      <p>No hace falta tener todas las respuestas, solo seguir sumando capítulos juntos.</p>
+      <button class="cta-btn" onclick="alert('¡Dijo que sí! ❤️')">Sí, quiero ❤️</button>
+    </div>
+  </section>
+
+  <!-- REPRODUCTOR INTEGRADO SIN SPOTIFY -->
+  <div class="music-pill">
+    <button id="playPauseBtn" aria-label="Reproducir o pausar">▶</button>
+    <div class="track-meta">
+      <span class="track-title" id="trackTitle">Golden Hour — JVKE</span>
+      <span class="track-sub" id="trackSub">Capítulo 01 · El comienzo</span>
+    </div>
+    <button class="next-btn" id="nextTrackBtn" aria-label="Siguiente canción">⏭</button>
+    <audio id="bgAudio" preload="metadata"></audio>
+  </div>
+
+  <script>
+    // 1. FÍSICA DE SCROLL SUAVE CON INERCIA (LERP)
+    const objects = document.querySelectorAll('.float-obj');
+    const state = Array.from(objects).map(el => ({
+      el,
+      speed: parseFloat(el.dataset.speed || 0.1),
+      baseRot: parseFloat(el.dataset.rot || 0),
+      currentY: 0,
+      currentRot: parseFloat(el.dataset.rot || 0)
+    }));
+
+    function animate() {
+      const vh = window.innerHeight;
+      state.forEach(item => {
+        const rect = item.el.parentElement.getBoundingClientRect();
+        const centerOffset = (rect.top + rect.height / 2) - vh / 2;
+        const targetY = centerOffset * item.speed;
+        const targetRot = item.baseRot + (centerOffset * item.speed * 0.06);
+
+        // Interpolación lineal suave (efecto flotante editorial)
+        item.currentY += (targetY - item.currentY) * 0.08;
+        item.currentRot += (targetRot - item.currentRot) * 0.08;
+
+        item.el.style.transform = `translate3d(0, ${item.currentY.toFixed(2)}px, 0) rotate(${item.currentRot.toFixed(2)}deg)`;
+      });
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    // 2. PLAYLIST NATIVA (SIN ANUNCIOS NI SPOTIFY PREMIUM)
+    // Pon tus archivos .mp3 en la misma carpeta que este HTML
+    const playlist = [
+      { title: "Golden Hour — JVKE", sub: "Capítulo 01 · El comienzo", src: "golden-hour.mp3" },
+      { title: "Die With A Smile — Bruno Mars", sub: "Capítulo 02 · El reto", src: "die-with-a-smile.mp3" },
+      { title: "Nuestra canción final", sub: "Capítulo Final", src: "cancion-final.mp3" }
+    ];
+
+    let currentTrack = 0;
+    const audio = document.getElementById("bgAudio");
+    const playBtn = document.getElementById("playPauseBtn");
+    const nextBtn = document.getElementById("nextTrackBtn");
+    const titleEl = document.getElementById("trackTitle");
+    const subEl = document.getElementById("trackSub");
+
+    function loadTrack(index, autoplay = false) {
+      currentTrack = (index + playlist.length) % playlist.length;
+      audio.src = playlist[currentTrack].src;
+      titleEl.textContent = playlist[currentTrack].title;
+      subEl.textContent = playlist[currentTrack].sub;
+      if (autoplay) {
+        audio.play().then(() => playBtn.textContent = "⏸").catch(() => {});
+      }
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play().then(() => playBtn.textContent = "⏸");
+      } else {
+        audio.pause();
+        playBtn.textContent = "▶";
+      }
+    });
+
+    nextBtn.addEventListener("click", () => loadTrack(currentTrack + 1, !audio.paused));
+    audio.addEventListener("ended", () => loadTrack(currentTrack + 1, true));
+
+    // Cambio automático de canción al hacer scroll por cada capítulo (si la música está sonando)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const trackIdx = parseInt(entry.target.dataset.track, 10);
+          if (!isNaN(trackIdx) && trackIdx !== currentTrack) {
+            loadTrack(trackIdx, !audio.paused);
+          }
+        }
+      });
+    }, { threshold: 0.55 });
+
+    document.querySelectorAll('.scene[data-track]').forEach(sec => observer.observe(sec));
+    loadTrack(0, false);
+  </script>
+</body>
+</html>
