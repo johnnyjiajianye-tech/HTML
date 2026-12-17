@@ -1412,21 +1412,21 @@ body.has-photo :is(.chapter,.prologue,.gallery-section,.finale-section) :is(.sco
           <p>Vamos paso a paso y todavía tenemos pocas fotos juntos, pero esta de nuestras manos vale por mil.</p>
           <div class="portrait-grid">
             <figure class="portrait-card">
-              <div class="slot" data-file="assets/claudia.jpg"><img src="assets/claudia.jpg" alt="Claudia" onerror="this.style.display='none'" /></div>
+              <div class="slot" data-file="assets-9-16/claudia.jpg"><img src="assets-9-16/claudia.jpg" alt="Claudia" onerror="this.style.display='none'" /></div>
               <figcaption>
                 <div class="p-title">clau 🐺 · 구름 🕸️</div>
                 <div class="p-desc"><em>Dark feminine energy</em> por fuera, dulce y auténtica por dentro.</div>
               </figcaption>
             </figure>
             <figure class="portrait-card">
-              <div class="slot" data-file="assets/johnny.jpg"><img src="assets/johnny.jpg" alt="Johnny" onerror="this.style.display='none'" /></div>
+              <div class="slot" data-file="assets-9-16/johnny.jpg"><img src="assets-9-16/johnny.jpg" alt="Johnny" onerror="this.style.display='none'" /></div>
               <figcaption>
                 <div class="p-title">Johnny 🧧🍂🕰️</div>
                 <div class="p-desc">Mitad soft boy, mitad starboy, listo para empaparse contigo bajo cualquier diluvio.</div>
               </figcaption>
             </figure>
             <figure class="portrait-card wide">
-              <div class="slot" data-file="assets/manos.jpg"><img id="handsPhoto" src="assets/manos.jpg" alt="Nuestras manos cogidas" onerror="this.style.display='none'" /></div>
+              <div class="slot" data-file="assets-9-16/manos.jpg"><img id="handsPhoto" src="assets-9-16/manos.jpg" alt="Nuestras manos cogidas" onerror="this.style.display='none'" /></div>
               <figcaption>
                 <div class="p-title">Nuestras manos</div>
                 <div class="p-desc">Ir de la mano contigo es mi sitio favorito.</div>
@@ -1937,9 +1937,9 @@ body.has-photo :is(.chapter,.prologue,.gallery-section,.finale-section) :is(.sco
         // Auto-detect local PNGs if hosted on a server
         
         function autoLoadV(names, target) { var i = 0; (function next() { if (i >= names.length) return; var u = names[i++]; tryAutoLoad(u, function () { applyCustomAsset(target, u); }, next); })(); }
-        autoLoadV(['assets/fondo-sweetV.png','assets/fondo-sweetV.jpg','assets/fondo-sweet.png'], 'sweet');
-        autoLoadV(['assets/fondo-dark-nocheV.png','assets/fondo-dark-nocheV.jpg','assets/fondo-dark-noche.png'], 'dark');
-        tryAutoLoad('assets/flores-laterales.png', function (u) { applyCustomAsset('laterales', u); });
+        autoLoadV(['assets-9-16/fondo-sweetV.png','assets-9-16/fondo-sweetV.jpg','assets-9-16/fondo-sweet.png'], 'sweet');
+        autoLoadV(['assets-9-16/fondo-dark-nocheV.png','assets-9-16/fondo-dark-nocheV.jpg','assets-9-16/fondo-dark-noche.png'], 'dark');
+        tryAutoLoad('assets-9-16/flores-laterales.png', function (u) { applyCustomAsset('laterales', u); });
 
 
         /* ========================================================================
@@ -2200,10 +2200,10 @@ body.has-photo :is(.chapter,.prologue,.gallery-section,.finale-section) :is(.sco
         vid.addEventListener('ended', finishIntro);
         vid.addEventListener('error', finishIntro);
 
-        // Carrusel: una "captura" por capítulo (o tu imagen assets/captura-N.jpg si existe)
+        // Carrusel: una "captura" por capítulo (o tu imagen assets-9-16/captura-N.jpg si existe)
         var reel = document.getElementById('reelTrack');
         var cards = Array.prototype.map.call(document.querySelectorAll('.chapter'), function (ch, n) {
-          return '<div class="phone"><small>' + ch.querySelector('.chapter-date').textContent + '</small><strong>' + ch.querySelector('h2').textContent + '</strong><img src="assets/captura-' + (n + 1) + '.jpg" alt="" onerror="this.remove()"></div>';
+          return '<div class="phone"><small>' + ch.querySelector('.chapter-date').textContent + '</small><strong>' + ch.querySelector('h2').textContent + '</strong><img src="assets-9-16/captura-' + (n + 1) + '.jpg" alt="" onerror="this.remove()"></div>';
         }).join('');
         reel.innerHTML = cards + cards;
 
@@ -2454,7 +2454,7 @@ body.has-photo :is(.chapter,.prologue,.gallery-section,.finale-section) :is(.sco
   var layers=[0,1].map(function(){var d=document.createElement('div');d.className='moment-bg';d.setAttribute('aria-hidden','true');
     var ref=document.getElementById('bgDarkLayer');ref.parentNode.insertBefore(d,ref.nextSibling);return d;});
   var found={},cur=0,shown='',els=[].slice.call(document.querySelectorAll('[data-fondo]'));
-  function look(n){var names=[n+'V',n],ext=['jpg','png','webp','jpeg'],list=[];names.forEach(function(nm){ext.forEach(function(e){list.push('assets/fondo-'+nm+'.'+e);});});
+  function look(n){var names=[n+'V',n],ext=['jpg','png','webp','jpeg'],list=[];names.forEach(function(nm){ext.forEach(function(e){list.push('assets-9-16/fondo-'+nm+'.'+e);});});
     (function next(i){if(i>=list.length)return;var im=new Image(),u=list[i];im.onload=function(){found[n]=u;update();};im.onerror=function(){next(i+1);};im.src=u;})(0);}
   function update(){
     var mid=innerHeight/2,el=null;els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid)el=e;});
