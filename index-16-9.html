@@ -1643,7 +1643,7 @@
   <div class="palette-modal" id="paletteModal" role="dialog" aria-modal="true" aria-label="Cargar acuarelas locales">
     <div class="palette-sheet">
       <h3>Acuarelas locales</h3>
-      <p>Si estás probando el archivo sin servidor local, puedes cargar aquí tus 3 PNGs de <code>assets/</code> para
+      <p>Si estás probando el archivo sin servidor local, puedes cargar aquí tus 3 PNGs de <code>assets-16-9/</code> para
         verlos integrados al instante.</p>
       <div class="asset-row">
         <span>fondo-sweet.png</span>
@@ -1809,7 +1809,7 @@
         <p>Vamos paso a paso y todavía tenemos pocas fotos juntos, pero esta de nuestras manos vale por mil.</p>
         <div class="portrait-grid">
           <figure class="portrait-card">
-            <div class="slot" data-file="assets/claudia.jpg"><img src="assets/claudia.jpg" alt="Claudia"
+            <div class="slot" data-file="assets-16-9/claudia.jpg"><img src="assets-16-9/claudia.jpg" alt="Claudia"
                 onerror="this.style.display='none'" /></div>
             <figcaption>
               <div class="p-title">clau 🐺 · 구름 🕸️</div>
@@ -1817,7 +1817,7 @@
             </figcaption>
           </figure>
           <figure class="portrait-card">
-            <div class="slot" data-file="assets/johnny.jpg"><img src="assets/johnny.jpg" alt="Johnny"
+            <div class="slot" data-file="assets-16-9/johnny.jpg"><img src="assets-16-9/johnny.jpg" alt="Johnny"
                 onerror="this.style.display='none'" /></div>
             <figcaption>
               <div class="p-title">Johnny 🧧🍂🕰️</div>
@@ -1826,7 +1826,7 @@
             </figcaption>
           </figure>
           <figure class="portrait-card wide">
-            <div class="slot" data-file="assets/manos.jpg"><img id="handsPhoto" src="assets/manos.jpg"
+            <div class="slot" data-file="assets-16-9/manos.jpg"><img id="handsPhoto" src="assets-16-9/manos.jpg"
                 alt="Nuestras manos cogidas" onerror="this.style.display='none'" /></div>
             <figcaption>
               <div class="p-title">Nuestras manos</div>
@@ -2372,9 +2372,9 @@
 
       // Auto-detect local PNGs if hosted on a server
 
-      tryAutoLoad('assets/fondo-sweet.png', function (u) { applyCustomAsset('sweet', u); });
-      tryAutoLoad('assets/fondo-dark-noche.png', function (u) { applyCustomAsset('dark', u); });
-      tryAutoLoad('assets/flores-laterales.png', function (u) { applyCustomAsset('laterales', u); });
+      tryAutoLoad('assets-16-9/fondo-sweet.png', function (u) { applyCustomAsset('sweet', u); });
+      tryAutoLoad('assets-16-9/fondo-dark-noche.png', function (u) { applyCustomAsset('dark', u); });
+      tryAutoLoad('assets-16-9/flores-laterales.png', function (u) { applyCustomAsset('laterales', u); });
 
       // Discreet Palette Modal wiring
       var paletteModal = document.getElementById('paletteModal');
@@ -2657,10 +2657,10 @@
       vid.addEventListener('timeupdate', function () { if (vid.currentTime > 1.8) finishIntro(); });
       vid.addEventListener('error', finishIntro);
 
-      // Carrusel: una "captura" por capítulo (o tu imagen assets/captura-N.jpg si existe)
+      // Carrusel: una "captura" por capítulo (o tu imagen assets-16-9/captura-N.jpg si existe)
       var reel = document.getElementById('reelTrack');
       var cards = Array.prototype.map.call(document.querySelectorAll('.chapter'), function (ch, n) {
-        return '<div class="phone"><small>' + ch.querySelector('.chapter-date').textContent + '</small><strong>' + ch.querySelector('h2').textContent + '</strong><img src="assets/captura-' + (n + 1) + '.jpg" alt="" onerror="this.remove()"></div>';
+        return '<div class="phone"><small>' + ch.querySelector('.chapter-date').textContent + '</small><strong>' + ch.querySelector('h2').textContent + '</strong><img src="assets-16-9/captura-' + (n + 1) + '.jpg" alt="" onerror="this.remove()"></div>';
       }).join('');
       reel.innerHTML = cards + cards;
 
@@ -2915,7 +2915,7 @@
       var found = {}, cur = 0, shown = '', els = [].slice.call(document.querySelectorAll('[data-fondo]'));
       function look(n) {
         var ext = ['jpg', 'png', 'webp', 'jpeg']; (function next(i) {
-          if (i >= ext.length) return; var im = new Image(), u = 'assets/fondo-' + n + '.' + ext[i];
+          if (i >= ext.length) return; var im = new Image(), u = 'assets-16-9/fondo-' + n + '.' + ext[i];
           im.onload = function () { found[n] = u; update(); }; im.onerror = function () { next(i + 1); }; im.src = u;
         })(0);
       }
